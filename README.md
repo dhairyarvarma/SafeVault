@@ -35,5 +35,5 @@ The suite checks validation failures, SQL injection payload handling, parameteri
 
 The reviewed risks were injection through user controlled SQL values, malformed or oversized input, weak password storage, forged tokens, privilege escalation, and script content reaching HTML. The implementation binds SQL values, validates profiles and note fields, hashes passwords with a unique salt, signs short-lived tokens, enforces administrator access on user listing, and escapes HTML text. The security tests exercise these cases and check that failures produce the expected authorization or validation result.
 
-Copilot can assist each review step by suggesting validation rules and parameterized queries, checking authentication and role boundaries, and proposing adversarial test cases for SQL injection, token tampering, and XSS. Review and run the tests after applying suggestions, since generated code still needs verification.
+Copilot assisted by suggesting validation rules and parameterized SQLite queries, reviewing the authentication and role boundaries, and helping identify test cases for SQL injection, token tampering, and XSS. The generated suggestions were checked against the security tests, which passed in GitHub Actions.
 
